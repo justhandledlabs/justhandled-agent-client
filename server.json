@@ -2,29 +2,25 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.justhandledlabs/agent-gateway",
   "title": "JustHandled Agent Utility Gateway",
-  "description": "Thirty-two guarded agent utilities and maintained-data lookups over USDC x402.",
-  "version": "0.11.1",
+  "description": "Try agent evidence, filename, and UTM checks without a wallet. Optional x402 paid runs.",
+  "version": "0.12.0",
+  "websiteUrl": "https://justhandled-agent-gateway.netlify.app/start/",
   "repository": {
     "url": "https://github.com/justhandledlabs/justhandled-agent-client",
     "source": "github"
   },
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@justhandledlabs/agent-client",
-      "version": "0.11.1",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "JH_EVM_PRIVATE_KEY",
-          "description": "Private key for a dedicated Base wallet funded with USDC. Never use a primary wallet.",
-          "isRequired": true,
-          "isSecret": true,
-          "format": "string"
-        }
-      ]
-    }
-  ]
+  "remotes": [{"type": "streamable-http", "url": "https://justhandled-agent-gateway.netlify.app/mcp"}],
+  "packages": [{
+    "registryType": "npm",
+    "identifier": "@justhandledlabs/agent-client",
+    "version": "0.11.1",
+    "transport": {"type": "stdio"},
+    "environmentVariables": [{
+      "name": "JH_EVM_PRIVATE_KEY",
+      "description": "Only for optional paid stdio execution. Use a dedicated Base wallet, never your primary wallet.",
+      "isRequired": false,
+      "isSecret": true,
+      "format": "string"
+    }]
+  }]
 }
